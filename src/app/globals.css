@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-arena: #ede6d8;
+  --color-tinta: #241c15;
+  --color-cuero: #8a5a38;
+  --color-oliva: #6c7350;
+  --color-linea: #d9cbb4;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--color-arena);
+  color: var(--color-tinta);
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Foco de teclado visible y coherente con la marca */
+:focus-visible {
+  outline: 2px solid var(--color-cuero);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- Elemento firma: patrón de hilo entrelazado ---
+   Inspirado en el trenzado textil andino. Se usa como separador
+   de sección y como detalle decorativo sutil, nunca como ruido. */
+.hilo-divider {
+  width: 100%;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='18' viewBox='0 0 72 18'%3E%3Cpath d='M0 9 Q18 0 36 9 T72 9' fill='none' stroke='%238A5A38' stroke-width='1.2' opacity='0.35'/%3E%3Cpath d='M0 9 Q18 18 36 9 T72 9' fill='none' stroke='%236C7350' stroke-width='1.2' opacity='0.35'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 72px 18px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.container-content {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-content {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
